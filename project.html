@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <link rel="stylesheet" href="project.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>Admin Panel</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-section="students">
+                    <i class="fas fa-users"></i>
+                    Students
+                </button>
+                <button class="nav-item" data-section="add-students">
+                    <i class="fas fa-user-plus"></i>
+                    Add Students
+                </button>
+                <button class="nav-item" data-section="courses">
+                    <i class="fas fa-book"></i>
+                    Courses
+                </button>
+                <button class="nav-item" data-section="attendances">
+                    <i class="fas fa-calendar-check"></i>
+                    Attendances
+                </button>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Student Dashboard</h1>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card green">
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <h3>Courses</h3>
+                                <p class="stat-number" id="total-courses">10</p>
+                            </div>
+                            <i class="fas fa-book stat-icon"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <h3>Total Students</h3>
+                                <p class="stat-number" id="total-students">0</p>
+                            </div>
+                            <i class="fas fa-users stat-icon"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <h3>Active</h3>
+                                <p class="stat-number" id="active-students">0</p>
+                            </div>
+                            <i class="fas fa-user stat-icon"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card red">
+                        <div class="stat-content">
+                            <div class="stat-info">
+                                <h3>Graduated</h3>
+                                <p class="stat-number" id="graduated-students">0</p>
+                            </div>
+                            <i class="fas fa-graduation-cap stat-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h3>Student Lists</h3>
+                </div>
+
+                <div class="table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Email</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-students-tbody">
+                            <!-- Students will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Students Section -->
+            <div id="students-section" class="content-section">
+                <div class="section-header-with-button">
+                    <h2>Students Management</h2>
+                    <button class="btn btn-primary" onclick="openAddModal()">
+                        <i class="fas fa-plus"></i>
+                        Add Student
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Email</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-tbody">
+                            <!-- Students will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Students Section -->
+            <div id="add-students-section" class="content-section">
+                <h2>Add New Student</h2>
+                <div class="form-container">
+                    <div class="student-form">
+                        <div class="form-group">
+                            <label for="student-name">Name</label>
+                            <input type="text" id="student-name" placeholder="Enter student name">
+                        </div>
+                        <div class="form-group">
+                            <label for="student-course">Course</label>
+                            <select id="student-course">
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="M.Tech">M.Tech</option>
+                                <option value="MBA">MBA</option>
+                                <option value="BCA">BCA</option>
+                                <option value="MCA">MCA</option>
+                                <option value="B.Sc">B.Sc</option>
+                                <option value="M.Sc">M.Sc</option>
+                                <option value="BBA">BBA</option>
+                                <option value="Ph.D">Ph.D</option>
+                                <option value="Diploma">Diploma</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-status">Status</label>
+                            <select id="student-status">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Graduated">Graduated</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="student-email">Email</label>
+                            <input type="email" id="student-email" placeholder="Enter email address">
+                        </div>
+                        <button class="btn btn-primary btn-full" onclick="addStudentFromForm()">
+                            <i class="fas fa-plus"></i>
+                            Add Student
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Section -->
+            <div id="courses-section" class="content-section">
+                <h2>Courses Management</h2>
+                <div class="courses-grid" id="courses-grid">
+                    <!-- Courses will be populated here -->
+                </div>
+            </div>
+
+            <!-- Attendances Section -->
+            <div id="attendances-section" class="content-section">
+                <div class="section-header-with-button">
+                    <h2>Attendance Management</h2>
+                    <div class="header-buttons">
+                        <button class="btn btn-primary" onclick="openIndividualAttendanceModal()">
+                            <i class="fas fa-user-check"></i>
+                            Mark Individual Attendance
+                        </button>
+                        <button class="btn btn-secondary" onclick="openBulkAttendanceModal()">
+                            <i class="fas fa-calendar-plus"></i>
+                            Mark Bulk Attendance
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attendance Filter -->
+                <div class="attendance-filter">
+                    <div class="filter-group">
+                        <label for="attendance-date-filter">Filter by Date:</label>
+                        <input type="date" id="attendance-date-filter" onchange="filterAttendanceByDate()">
+                        <button class="btn btn-small" onclick="clearDateFilter()">Clear</button>
+                    </div>
+                    <div class="filter-group">
+                        <label for="attendance-course-filter">Filter by Course:</label>
+                        <select id="attendance-course-filter" onchange="filterAttendanceByCourse()">
+                            <option value="">All Courses</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="M.Tech">M.Tech</option>
+                            <option value="MBA">MBA</option>
+                            <option value="BCA">BCA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="B.Sc">B.Sc</option>
+                            <option value="M.Sc">M.Sc</option>
+                            <option value="BBA">BBA</option>
+                            <option value="Ph.D">Ph.D</option>
+                            <option value="Diploma">Diploma</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Attendance Records Table -->
+                <div class="table-container">
+                    <h3 style="padding: 1rem; margin: 0; background: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+                        <i class="fas fa-list"></i>
+                        Attendance Records
+                    </h3>
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Status</th>
+                                <th>Marked By</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-records-tbody">
+                            <!-- Attendance records will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Attendance Summary Table -->
+                <div class="table-container" style="margin-top: 2rem;">
+                    <h3 style="padding: 1rem; margin: 0; background: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+                        <i class="fas fa-chart-bar"></i>
+                        Student Attendance Summary
+                    </h3>
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Course</th>
+                                <th>Present Days</th>
+                                <th>Total Days</th>
+                                <th>Percentage</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-summary-tbody">
+                            <!-- Attendance summary will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div id="add-modal" class="modal">
+        \\ <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Student</h3>
+                <button class="close-btn" onclick="closeAddModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="text" id="modal-student-name" placeholder="Student Name">
+                </div>
+                <div class="form-group">
+                    <select id="modal-student-course">
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="MBA">MBA</option>
+                        <option value="BCA">BCA</option>
+                        <option value="MCA">MCA</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="M.Sc">M.Sc</option>
+                        <option value="BBA">BBA</option>
+                        <option value="Ph.D">Ph.D</option>
+                        <option value="Diploma">Diploma</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="modal-student-status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Graduated">Graduated</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="modal-student-email" placeholder="Email Address">
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-primary" onclick="addStudentFromModal()">Add Student</button>
+                    <button class="btn btn-secondary" onclick="closeAddModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Student</h3>
+                <button class="close-btn" onclick="closeEditModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-student-id">
+                <div class="form-group">
+                    <input type="text" id="edit-student-name" placeholder="Student Name">
+                </div>
+                <div class="form-group">
+                    <select id="edit-student-course">
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="MBA">MBA</option>
+                        <option value="BCA">BCA</option>
+                        <option value="MCA">MCA</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="M.Sc">M.Sc</option>
+                        <option value="BBA">BBA</option>
+                        <option value="Ph.D">Ph.D</option>
+                        <option value="Diploma">Diploma</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <select id="edit-student-status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Graduated">Graduated</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="edit-student-email" placeholder="Email Address">
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-primary" onclick="updateStudent()">Update Student</button>
+                    <button class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Individual Attendance Modal -->
+    <div id="individual-attendance-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mark Individual Attendance</h3>
+                <button class="close-btn" onclick="closeIndividualAttendanceModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="individual-attendance-date">Date:</label>
+                    <input type="date" id="individual-attendance-date">
+                </div>
+                <div class="form-group">
+                    <label for="individual-student-select">Select Student:</label>
+                    <select id="individual-student-select">
+                        <option value="">Choose a student...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Attendance Status:</label>
+                    <div class="attendance-toggle">
+                        <button type="button" class="attendance-btn present inactive" id="individual-present-btn"
+                            onclick="selectIndividualAttendance('present')">
+                            <i class="fas fa-check"></i>
+                            Present
+                        </button>
+                        <button type="button" class="attendance-btn absent inactive" id="individual-absent-btn"
+                            onclick="selectIndividualAttendance('absent')">
+                            <i class="fas fa-times"></i>
+                            Absent
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-primary" onclick="saveIndividualAttendance()">
+                        <i class="fas fa-save"></i>
+                        Save Attendance
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeIndividualAttendanceModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    Bulk Attendance Modal
+    <div id="bulk-attendance-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mark Bulk Attendance</h3>
+                <button class="close-btn" onclick="closeBulkAttendanceModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="bulk-attendance-date">Date:</label>
+                    <input type="date" id="bulk-attendance-date">
+                </div>
+                <div class="form-group">
+                    <label for="bulk-attendance-course">Course:</label>
+                    <select id="bulk-attendance-course" onchange="loadStudentsForBulkAttendance()">
+                        <option value="">Select Course</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="MBA">MBA</option>
+                        <option value="BCA">BCA</option>
+                        <option value="MCA">MCA</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="M.Sc">M.Sc</option>
+                        <option value="BBA">BBA</option>
+                        <option value="Ph.D">Ph.D</option>
+                        <option value="Diploma">Diploma</option>
+                    </select>
+                </div>
+                <div id="bulk-attendance-students-list" class="attendance-list">
+                    <!-- Students list will be populated here -->
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn btn-primary" onclick="saveBulkAttendance()">
+                        <i class="fas fa-save"></i>
+                        Save Attendance
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeBulkAttendanceModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    </div>
+
+    <!-- View Attendance Details Modal -->
+    <div id="attendance-details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Attendance Details</h3>
+                <button class="close-btn" onclick="closeAttendanceDetailsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="attendance-details-content">
+                    <!-- Attendance details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="project.js"></script>
+</body>
+
+</html>
